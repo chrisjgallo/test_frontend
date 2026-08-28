@@ -1,0 +1,127 @@
+:root {
+  --bg: #f6f7f9;
+  --panel: #ffffff;
+  --text: #1b1d21;
+  --muted: #6b7280;
+  --line: #e3e6ea;
+  --accent: #3b6ef5;
+  --danger: #c0392b;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #16181d;
+    --panel: #1e2127;
+    --text: #e8eaed;
+    --muted: #9aa1ab;
+    --line: #2e323a;
+    --accent: #6b93ff;
+    --danger: #ef6a5c;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 3rem 1rem;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+main {
+  max-width: 34rem;
+  margin: 0 auto;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 1.5rem;
+}
+
+header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+h1 { font-size: 1.4rem; margin: 0; }
+
+.status {
+  font-size: 0.8rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.status[data-state="ok"]::before { content: "● "; color: #2e9e5b; }
+.status[data-state="error"]::before { content: "● "; color: var(--danger); }
+.status[data-state="pending"]::before { content: "● "; color: var(--muted); }
+.status[data-state="error"] { color: var(--danger); }
+
+form {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+input[type="text"] {
+  flex: 1;
+  padding: 0.6rem 0.75rem;
+  font: inherit;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+input[type="text"]:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: -1px;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  padding: 0.6rem 1rem;
+  background: var(--accent);
+  color: #fff;
+}
+button:hover { filter: brightness(1.08); }
+
+ul { list-style: none; margin: 0; padding: 0; }
+
+li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.7rem 0.25rem;
+  border-top: 1px solid var(--line);
+}
+
+li input[type="checkbox"] {
+  width: 1.1rem;
+  height: 1.1rem;
+  accent-color: var(--accent);
+  cursor: pointer;
+  flex: none;
+}
+
+li .title { flex: 1; word-break: break-word; }
+li.done .title { color: var(--muted); text-decoration: line-through; }
+
+li .remove {
+  background: none;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  padding: 0.2rem 0.55rem;
+  font-size: 0.85rem;
+}
+li .remove:hover { color: var(--danger); border-color: var(--danger); filter: none; }
+
+.empty {
+  color: var(--muted);
+  text-align: center;
+  margin: 1.5rem 0 0.5rem;
+}
